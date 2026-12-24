@@ -1,6 +1,6 @@
 # Nestora
 
-A responsive smart home dashboard based on the supplied Nestora reference screens. Includes Home, Devices, Sensors, Smart scenes, and Energy usage. Device switches, scene switches, device search, and the energy range selector are interactive; sample readings are local demo data.
+Responsive smart home dashboard based on the supplied Nestora screens. The app has separate Home, Devices, Sensors, Scenes, Energy, Login, and Settings views. Users can search devices, toggle device and routine states, change temperature units and theme, and manage an email/password account.
 
 ## Run in VS Code
 
@@ -10,8 +10,12 @@ A responsive smart home dashboard based on the supplied Nestora reference screen
 
 ## Supabase
 
-A connected Supabase project was not selected for this smart home app. Copy `.env.example` to `.env.local` and add the project's URL and publishable key from Supabase Project Settings → API. Never use a service-role key in browser code. Run the SQL in `supabase/migrations/202612240001_nestora_schema.sql` in the SQL Editor of the intended project. The included dashboard uses local sample data until Supabase queries are wired to your chosen project.
+Nestora is connected to the `qfbtqesrgshontfaawtw` project using its public publishable key. Authenticated users get their own devices and scenes, protected by the database's existing Row Level Security policies. On a new account, the app saves starter devices and routines to that user's account. Without signing in, the dashboard stays in demo mode.
 
-## GitHub Desktop
+Email sign-up confirmation and password reset use the current site as the return address. In Supabase **Authentication → URL Configuration**, allow `https://nahidamain010845-lang.github.io/Nestora/` as a redirect URL. Never put a service-role key in browser code.
 
-This folder can be added in GitHub Desktop using **File → Add local repository**. If it is not a repository yet, choose **Create a repository** and select this folder. Then publish it to GitHub from Desktop.
+Device and routine states are stored in Supabase. Sensor and energy charts currently show demo readings because no physical hub or meter is connected to this project yet.
+
+## GitHub Pages
+
+Pushing to `master` builds and publishes the site through the workflow in `.github/workflows/deploy.yml`.

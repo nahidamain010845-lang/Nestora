@@ -30,4 +30,6 @@ export const pageInfo = {
   sensors: { title: 'Sensors', description: 'Live readings from around your home.' },
   scenes: { title: 'Smart scenes', description: 'Set a routine for every moment.' },
   energy: { title: 'Energy usage', description: "Track your home's electricity use." },
+  login: { title: 'Welcome home', description: 'Sign in to manage your smart home.' },
+  settings: { title: 'Settings', description: 'Make Nestora feel like home.' },
 };

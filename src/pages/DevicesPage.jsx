@@ -1,8 +1,9 @@
 import { Search } from 'lucide-react';
 import { ToggleSwitch } from '../components/ToggleSwitch';
 
-export default function DevicesPage({ devices, search, onSearch, onToggleDevice }) {
-  const filteredDevices = devices.map((device, index) => ({ ...device, index })).filter(({ name, room }) => `${name} ${room}`.toLowerCase().includes(search.toLowerCase()));
+export default function DevicesPage({ devices, search, onSearch, onToggleDevice, unit = 'c' }) {
+  const displayRoom = room => unit === 'f' ? room.replace('22°C', '72°F') : room;
+  const filteredDevices = devices.map((device, index) => ({ ...device, index, room: displayRoom(device.room) })).filter(({ name, room }) => `${name} ${room}`.toLowerCase().includes(search.toLowerCase()));
   return (
     <>
       <label className="search"><Search size={16} /><input onChange={event => onSearch(event.target.value)} placeholder="Search devices" value={search} /></label>
